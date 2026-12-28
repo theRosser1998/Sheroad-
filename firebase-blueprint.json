@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado de usuaria o conductora de SheRoad con estado de verificación de identidad.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID de Firebase Auth de la propietaria." },
+        "displayName": { "type": "string", "description": "Nombre visible." },
+        "email": { "type": "string", "description": "Correo electrónico de la cuenta." },
+        "phone": { "type": "string", "description": "Teléfono de contacto opcional." },
+        "role": { "type": "string", "enum": ["passenger", "driver", "both"], "description": "Rol dentro de SheRoad." },
+        "verificationStatus": { "type": "string", "enum": ["unverified", "pending", "verified", "rejected"], "description": "Estado actual de verificación de identidad." },
+        "documentType": { "type": "string", "description": "Tipo de documento oficial verificado." },
+        "verificationConfidence": { "type": "integer", "description": "Puntaje de confianza biométrica y documental (0-100)." },
+        "verificationSummary": { "type": "string", "description": "Resumen de la última verificación." },
+        "genderConfirmed": { "type": "boolean", "description": "Confirmación exclusiva de identidad femenina." },
+        "safetyPin": { "type": "string", "description": "Código PIN de seguridad para iniciar viajes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Última actualización (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "role", "verificationStatus", "genderConfirmed", "safetyPin", "createdAt", "updatedAt"]
+    },
+    "VerificationAttempt": {
+      "title": "VerificationAttempt",
+      "description": "Registro de auditoría de verificación con documento oficial y selfie (sin imágenes en Firestore).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "documentType": { "type": "string", "enum": ["INE", "PASAPORTE", "LICENCIA", "CEDULA"] },
+        "status": { "type": "string", "enum": ["verified", "rejected", "manual_review"] },
+        "documentValid": { "type": "boolean" },
+        "faceMatchConfirmed": { "type": "boolean" },
+        "femaleIdentityConfirmed": { "type": "boolean" },
+        "confidenceScore": { "type": "integer" },
+        "extractedName": { "type": "string" },
+        "notes": { "type": "string" },
+        "checks": { "type": "array", "description": "Lista acotada de comprobaciones completadas (máx 10)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "documentType", "status", "documentValid", "faceMatchConfirmed", "femaleIdentityConfirmed", "confidenceScore", "extractedName", "notes", "checks", "createdAt"]
+    },
+    "EmergencyContact": {
+      "title": "EmergencyContact",
+      "description": "Contacto de confianza para alertas SOS y seguimiento en vivo.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "relationship": { "type": "string" },
+        "autoShareTrips": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "phone", "relationship", "autoShareTrips", "createdAt", "updatedAt"]
+    },
+    "SavedPlace": {
+      "title": "SavedPlace",
+      "description": "Lugar frecuente guardado por la usuaria.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "address": { "type": "string" },
+        "category": { "type": "string", "enum": ["home", "work", "favorite"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "label", "address", "category", "createdAt", "updatedAt"]
+    },
+    "TripRecord": {
+      "title": "TripRecord",
+      "description": "Historial y estado de viajes solicitados por la usuaria.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "pickup": { "type": "string" },
+        "destination": { "type": "string" },
+        "rideTier": { "type": "string", "enum": ["express", "confort", "nocturno", "compartido"] },
+        "driverName": { "type": "string" },
+        "vehicleInfo": { "type": "string" },
+        "licensePlate": { "type": "string" },
+        "fareAmount": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "durationMin": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["efectivo", "tarjeta", "sheroad_wallet"] },
+        "status": { "type": "string", "enum": ["requested", "accepted", "arriving", "in_progress", "completed", "cancelled"] },
+        "safetyPin": { "type": "string" },
+        "rating": { "type": "integer" },
+        "tipAmount": { "type": "number" },
+        "sosTriggered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "pickup", "destination", "rideTier", "driverName", "vehicleInfo", "licensePlate", "fareAmount", "distanceKm", "durationMin", "paymentMethod", "status", "safetyPin", "rating", "tipAmount", "sosTriggered", "createdAt", "updatedAt"]
+    },
+    "SosEvent": {
+      "title": "SosEvent",
+      "description": "Evento de alerta de emergencia registrado por la usuaria.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "triggerType": { "type": "string", "enum": ["emergency_button", "silent_alert", "deviation_check", "share_location"] },
+        "locationLabel": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "tripId", "triggerType", "locationLabel", "notes", "createdAt"]
+    },
+    "DispatchRide": {
+      "title": "DispatchRide",
+      "description": "Solicitud de viaje compartida en tiempo real entre pasajera y conductora verificada.",
+      "type": "object",
+      "properties": {
+        "passengerUid": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "driverUid": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleInfo": { "type": "string" },
+        "licensePlate": { "type": "string" },
+        "pickup": { "type": "string" },
+        "extraStop": { "type": "string" },
+        "destination": { "type": "string" },
+        "driverNote": { "type": "string" },
+        "rideTier": { "type": "string", "enum": ["express", "confort", "nocturno", "compartido"] },
+        "paymentMethod": { "type": "string", "enum": ["efectivo", "tarjeta", "sheroad_wallet"] },
+        "fareAmount": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "durationMin": { "type": "integer" },
+        "safetyPin": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "accepted", "arriving", "in_progress", "completed", "cancelled"] },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "sosTriggered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." }
+      },
+      "required": ["passengerUid", "passengerName", "driverUid", "driverName", "vehicleInfo", "licensePlate", "pickup", "extraStop", "destination", "driverNote", "rideTier", "paymentMethod", "fareAmount", "distanceKm", "durationMin", "safetyPin", "status", "driverLat", "driverLng", "sosTriggered", "createdAt", "updatedAt"]
+    },
+    "DispatchMessage": {
+      "title": "DispatchMessage",
+      "description": "Mensaje en tiempo real dentro de un viaje compartido entre pasajera y conductora.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "fromDriver": { "type": "boolean" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." }
+      },
+      "required": ["senderUid", "senderName", "fromDriver", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado aislado por UID de la usuaria."
+    },
+    "/users/{userId}/verification_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/VerificationAttempt" },
+      "description": "Intentos de verificación documental y biométrica."
+    },
+    "/users/{userId}/emergency_contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/EmergencyContact" },
+      "description": "Contactos de confianza para botón SOS."
+    },
+    "/users/{userId}/saved_places/{placeId}": {
+      "schema": { "$ref": "#/entities/SavedPlace" },
+      "description": "Destinos guardados por la usuaria."
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/TripRecord" },
+      "description": "Historial y estado de viajes de la usuaria."
+    },
+    "/users/{userId}/sos_events/{eventId}": {
+      "schema": { "$ref": "#/entities/SosEvent" },
+      "description": "Registro de alertas SOS activadas."
+    },
+    "/dispatch_rides/{rideId}": {
+      "schema": { "$ref": "#/entities/DispatchRide" },
+      "description": "Cola compartida de viajes activos en tiempo real entre pasajeras y conductoras."
+    },
+    "/dispatch_rides/{rideId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DispatchMessage" },
+      "description": "Mensajes de chat en tiempo real del viaje asignado."
+    }
+  }
+}

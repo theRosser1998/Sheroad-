@@ -1,0 +1,6 @@
+{
+  "name": "SheRoad",
+  "description": "App de viajes exclusiva para mujeres y conductoras con verificación de identidad y botón de emergencia SOS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
