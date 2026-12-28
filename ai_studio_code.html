@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — SheRoad</title>
+  <style>
+    :root {
+      --primary: #8A1C41;
+      --primary-soft: #FDF2F5;
+      --text: #1F1B1D;
+      --muted: #615559;
+      --border: #E8DCE0;
+      --bg: #FAF7F8;
+      --card: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 36px 20px 30px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.85rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    main { max-width: 760px; margin: -18px auto 40px; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: 0 8px 24px rgba(138, 28, 65, 0.06);
+    }
+    .meta {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    h2 { color: var(--primary); font-size: 1.15rem; margin: 22px 0 8px; }
+    ul { padding-left: 20px; margin: 8px 0 12px; }
+    li { margin-bottom: 8px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SheRoad</h1>
+    <p>Política de Privacidad</p>
+  </header>
+  <main>
+    <div class="card">
+      <div class="meta">
+        <strong>Última actualización:</strong> [FECHA]<br />
+        <strong>Responsable:</strong> [TU NOMBRE O EMPRESA]<br />
+        <strong>Correo de contacto:</strong> [TU CORREO DE SOPORTE]
+      </div>
+      <p>
+        En <strong>SheRoad</strong> protegemos la privacidad y seguridad de nuestra comunidad
+        exclusiva para mujeres pasajeras y conductoras. Esta política explica qué datos
+        recopilamos, cómo los usamos y cómo puedes solicitar su eliminación.
+      </p>
+      <h2>1. Datos que recopilamos</h2>
+      <ul>
+        <li><strong>Cuenta y autenticación:</strong> nombre, correo electrónico y/o número telefónico mediante Google Sign-In o verificación por SMS en Firebase Authentication.</li>
+        <li><strong>Perfil y funciones de seguridad:</strong> contactos de emergencia, lugares guardados, historial de viajes, mensajes del chat de viaje y registros de alertas SOS en Cloud Firestore.</li>
+        <li><strong>Ubicación GPS:</strong> ubicación en primer plano únicamente mientras usas la app para definir puntos de encuentro, calcular rutas y compartir progreso durante un viaje activo. No rastreamos ubicación en segundo plano.</li>
+        <li><strong>Verificación de identidad:</strong> fotografía de documento oficial y selfie enviadas únicamente para validar la identidad mediante servicios de IA de Firebase AI Logic (Gemini).</li>
+        <li><strong>Métodos de pago:</strong> en esta versión solo se almacenan alias de referencia (marca y últimos 4 dígitos). No almacenamos números completos de tarjeta ni códigos CVV.</li>
+      </ul>
+      <h2>2. Uso y protección de la información</h2>
+      <ul>
+        <li>Usamos los datos únicamente para operar el servicio de movilidad, la verificación de identidad y las funciones de seguridad (PIN y SOS).</li>
+        <li>No vendemos datos personales ni mostramos publicidad de terceros.</li>
+        <li>La comunicación se cifra mediante HTTPS/TLS. No solicitamos permisos de lectura/envío de SMS ni acceso amplio a tu galería.</li>
+      </ul>
+      <h2>3. Servicios de terceros</h2>
+      <p>SheRoad utiliza servicios de Google y Firebase (Authentication, Cloud Firestore, App Check, AI Logic y Google Maps SDK), sujetos a sus propias políticas de privacidad.</p>
+      <h2>4. Eliminación de cuenta y derechos</h2>
+      <p>Puedes solicitar acceso, corrección o eliminación de tu cuenta y datos escribiendo a <strong>[TU CORREO DE SOPORTE]</strong>.</p>
+    </div>
+    <footer>© [AÑO] SheRoad — Movilidad segura entre mujeres.</footer>
+  </main>
+</body>
+</html>
